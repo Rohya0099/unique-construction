@@ -1,0 +1,81 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+/// Model mapping admin user authentication sessions to manage portal contents
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  name      String?
+  password  String   // Hashed password for secure local authentication backup
+  role      String   @default("ADMIN")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("users")
+}
+
+/// Model representing civil engineering and construction projects completed or in-progress
+model Project {
+  id             String   @id @default(uuid())
+  title          String
+  description    String   @db.Text
+  category       String   // e.g., "Residential", "Commercial", "Infrastructure"
+  images         String[] // Array of image URLs showcasing different phases of construction
+  location       String   // e.g., "Sangli, Maharashtra"
+  budget         Decimal  @db.Decimal(12, 2) // Represented in INR (e.g., ₹85,00,000.00)
+  completionDate DateTime
+  featured       Boolean  @default(false)
+  status         String   @default("COMPLETED") // "COMPLETED", "UNDER_CONSTRUCTION", "PLANNING"
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@map("projects")
+}
+
+/// Model outlining core civil engineering capabilities offered by Unique Construction
+model Service {
+  id          String   @id @default(uuid())
+  title       String
+  description String   @db.Text
+  iconString  String   // Mapping to Lucide React icons, e.g., "Compass", "Building", "HardHat"
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("services")
+}
+
+/// Model hosting portfolio images with detailed civil engineering captions and categories
+model GalleryItem {
+  id        String   @id @default(uuid())
+  imageUrl  String
+  caption   String   @db.Text
+  category  String   // e.g., "Site Photo", "3D Rendering", "Blueprint", "Foundation"
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("gallery_items")
+}
+
+/// Model logging direct client inquiries from the website's public forms
+model Enquiry {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  phone     String
+  message   String   @db.Text
+  status    String   @default("NEW") // "NEW", "CONTACTED", "IN_PROGRESS", "CLOSED"
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("enquiries")
+}

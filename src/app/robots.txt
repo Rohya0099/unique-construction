@@ -1,0 +1,18 @@
+# Unique Construction Robots Configuration
+User-agent: *
+Allow: /
+Allow: /about
+Allow: /services
+Allow: /projects
+Allow: /gallery
+Allow: /contact
+
+# Block private administrative consoles and state APIs
+Disallow: /admin
+Disallow: /admin/*
+Disallow: /dashboard
+Disallow: /dashboard/*
+Disallow: /api/*
+
+# XML Sitemap Link
+Sitemap: https://uniqueconstruction.in/sitemap.xml
